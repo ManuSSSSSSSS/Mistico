@@ -669,7 +669,8 @@
     }
 
     async function fetchCsv(url) {
-      const res = await fetch(url);
+      const sep = url.includes("?") ? "&" : "?";
+      const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const text = await res.text();
       if (text.trim().startsWith("<!DOCTYPE") || text.trim().startsWith("<html")) {
@@ -679,7 +680,7 @@
     }
 
     async function loadProducts() {
-      const cacheKey = "ropa_cache_v2_" + CONFIG.nombreTienda;
+      const cacheKey = "ropa_cache_v3_" + CONFIG.nombreTienda;
       const cached = localStorage.getItem(cacheKey);
       if (cached) parseAndRender(cached);
 
