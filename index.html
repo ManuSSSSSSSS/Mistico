@@ -3,84 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo Online</title>
+  <title>URBANA STORE | Catálogo</title>
+
+  <!-- Logo de la pestaña (Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👕</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👕</text></svg>">
+
+  <!-- Tipografías streetwear / editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --acento: #111827;
-      --acento-hover: #374151;
+      --tinta: #0b0b0e;
+      --tinta-hover: #23232b;
+      --cobalto: #2563eb;
+      --cobalto-hover: #1d4ed8;
+      --cobalto-suave: #eff6ff;
       --whatsapp: #25D366;
       --whatsapp-hover: #1ebe5d;
-      --fondo: #f8f9fa;
+      --fondo: #f4f4f2;
       --blanco: #ffffff;
-      --texto: #1f2937;
-      --gris: #6b7280;
-      --borde: #e5e7eb;
+      --texto: #111115;
+      --gris: #646470;
+      --borde: #e4e4e0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--fondo); color: var(--texto); padding-bottom: 90px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.5;
+      padding-bottom: 96px;
+    }
 
+    /* Barra superior de anuncios */
+    .top-strip {
+      background: var(--tinta);
+      color: #e4e4e7;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 8px 14px;
+    }
+    .top-strip span { color: #60a5fa; }
+
+    /* Header sticky */
     header {
-      background: var(--blanco);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--borde);
       position: sticky;
       top: 0;
       z-index: 20;
-      padding: 14px 16px;
+      padding: 16px 18px;
     }
     .header-inner {
-      max-width: 1000px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; color: var(--acento); }
-    .brand p { font-size: 0.8rem; color: var(--gris); margin-top: 2px; }
+    .brand h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.3rem, 3.5vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: var(--tinta);
+      line-height: 1.05;
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--gris);
+      margin-top: 3px;
+      font-weight: 500;
+    }
 
     .btn-cart-top {
-      background: var(--acento);
+      background: var(--tinta);
       color: var(--blanco);
       border: none;
-      padding: 10px 14px;
+      padding: 10px 16px;
       border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.86rem;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
-    .btn-cart-top:hover { background: var(--acento-hover); }
+    .btn-cart-top:hover { background: var(--tinta-hover); transform: translateY(-1px); }
     .badge {
-      background: var(--whatsapp);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 7px;
+      background: var(--cobalto);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
-    main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+    main { max-width: 1080px; margin: 0 auto; padding: 22px 18px; }
 
-    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    /* Buscador y filtros */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 720px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .search-input { max-width: 320px; }
+    }
     .search-input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 15px;
       border: 1px solid var(--borde);
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       background: var(--blanco);
+      color: var(--texto);
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .search-input:focus { border-color: var(--acento); }
+    .search-input:focus {
+      border-color: var(--cobalto);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
 
     .categories {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
     }
     .categories::-webkit-scrollbar { display: none; }
@@ -88,28 +154,31 @@
       background: var(--blanco);
       border: 1px solid var(--borde);
       color: var(--texto);
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.15s ease;
     }
+    .cat-btn:hover { border-color: var(--tinta); }
     .cat-btn.active {
-      background: var(--acento);
+      background: var(--cobalto);
       color: var(--blanco);
-      border-color: var(--acento);
+      border-color: var(--cobalto);
     }
 
+    /* Grilla de productos */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 14px;
     }
     @media (min-width: 700px) {
-      .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
     }
-    @media (min-width: 960px) {
+    @media (min-width: 980px) {
       .grid { grid-template-columns: repeat(4, 1fr); }
     }
 
@@ -121,50 +190,122 @@
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
-    .card-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #eee; }
-    .card-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
-    .card-cat { font-size: 0.72rem; text-transform: uppercase; color: var(--gris); font-weight: 600; margin-bottom: 4px; }
-    .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; line-height: 1.25; }
-    .card-price { font-size: 1.05rem; font-weight: 800; color: var(--acento); margin-top: auto; margin-bottom: 10px; }
-    .card-btn {
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #c7c7c0;
+      box-shadow: 0 14px 28px rgba(11, 11, 14, 0.08);
+    }
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #eaeae6;
+    }
+    .card-img {
       width: 100%;
-      padding: 9px;
-      border: none;
-      border-radius: 8px;
-      background: var(--acento);
-      color: var(--blanco);
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .card:hover .card-img { transform: scale(1.04); }
+    .card-cat-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(11, 11, 14, 0.78);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 6px;
     }
 
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.25;
+      color: var(--tinta);
+    }
+    .card-sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .size-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gris);
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .card-price {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cobalto);
+      margin-top: auto;
+      margin-bottom: 10px;
+    }
+    .card-btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: var(--tinta);
+      color: var(--blanco);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .card-btn:hover { background: var(--cobalto); }
+
+    /* Barra flotante del carrito */
     .floating-bar {
       position: fixed;
-      bottom: 16px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 32px);
-      max-width: 460px;
-      background: var(--acento);
+      max-width: 480px;
+      background: var(--tinta);
       color: var(--blanco);
-      padding: 14px 18px;
+      padding: 15px 20px;
       border-radius: 14px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      border: 1px solid rgba(37, 99, 235, 0.5);
+      box-shadow: 0 14px 32px rgba(11, 11, 14, 0.3);
       display: none;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
       z-index: 25;
+      font-weight: 700;
     }
+    .floating-bar strong { color: #60a5fa; font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; }
     .floating-bar.visible { display: flex; }
 
+    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.55);
+      background: rgba(11, 11, 14, 0.65);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -181,44 +322,86 @@
       max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
-      border-radius: 18px 18px 0 0;
-      padding: 20px;
+      border-radius: 20px 20px 0 0;
+      padding: 22px;
       position: relative;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
     }
-    @media (min-width: 640px) {
-      .modal { border-radius: 18px; }
-    }
+    @media (min-width: 640px) { .modal { border-radius: 20px; } }
 
     .modal-close {
       position: absolute;
       top: 14px;
       right: 14px;
-      background: #f3f4f6;
-      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--borde);
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      font-size: 1.1rem;
+      font-size: 1rem;
       cursor: pointer;
       font-weight: 700;
+      z-index: 2;
     }
 
-    .modal-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
-    .modal-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
-    .modal-price { font-size: 1.25rem; font-weight: 800; color: var(--acento); margin-bottom: 10px; }
-    .modal-desc { font-size: 0.9rem; color: var(--gris); line-height: 1.45; margin-bottom: 16px; }
+    .modal-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      background: #eaeae6;
+      display: block;
+    }
+    .modal-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--tinta);
+    }
+    .modal-price {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--cobalto);
+      margin-bottom: 10px;
+    }
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--gris);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
 
-    .variants-label { font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; display: block; }
-    .variants { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .variants-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gris);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .variants { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .var-btn {
-      padding: 8px 14px;
+      min-width: 44px;
+      padding: 9px 14px;
       border: 1px solid var(--borde);
       background: var(--blanco);
-      border-radius: 8px;
-      font-weight: 600;
+      color: var(--tinta);
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
+      transition: all 0.14s ease;
     }
-    .var-btn.selected { background: var(--acento); color: var(--blanco); border-color: var(--acento); }
+    .var-btn:hover { border-color: var(--tinta); }
+    .var-btn.selected {
+      background: var(--cobalto);
+      color: var(--blanco);
+      border-color: var(--cobalto);
+    }
 
     .cart-item {
       display: flex;
@@ -228,46 +411,68 @@
       padding: 12px 0;
       border-bottom: 1px solid var(--borde);
     }
-    .cart-item-info h4 { font-size: 0.92rem; margin-bottom: 2px; }
+    .cart-item-info h4 { font-size: 0.94rem; margin-bottom: 2px; color: var(--tinta); }
     .cart-item-info small { color: var(--gris); font-size: 0.8rem; }
     .qty-controls { display: flex; align-items: center; gap: 8px; }
     .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
       border: 1px solid var(--borde);
-      background: #f9fafb;
-      font-weight: 700;
+      background: var(--fondo);
+      font-weight: 800;
       cursor: pointer;
     }
+    .qty-btn:hover { border-color: var(--tinta); }
 
     .cart-total {
       display: flex;
       justify-content: space-between;
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
       margin: 16px 0;
     }
 
-    .form-field { width: 100%; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 8px; margin-bottom: 10px; font-size: 0.9rem; }
+    .form-field {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .form-field:focus { border-color: var(--cobalto); }
 
     .btn-wsp {
       width: 100%;
       padding: 14px;
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       background: var(--whatsapp);
-      color: var(--blanco);
-      font-size: 1rem;
-      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 800;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
     .btn-wsp:hover { background: var(--whatsapp-hover); }
 
-    .empty-msg { text-align: center; color: var(--gris); padding: 36px 10px; font-size: 0.95rem; grid-column: 1 / -1; }
+    .empty-msg {
+      text-align: center;
+      color: var(--gris);
+      padding: 44px 12px;
+      font-size: 0.95rem;
+      grid-column: 1 / -1;
+    }
   </style>
 </head>
 <body>
+
+  <div class="top-strip">
+    Envíos a todo el país <span>•</span> 3 cuotas sin interés <span>•</span> Pedidos directo por WhatsApp
+  </div>
 
   <header>
     <div class="header-inner">
@@ -283,7 +488,7 @@
 
   <main>
     <div class="controls">
-      <input type="text" id="search" class="search-input" placeholder="Buscar producto..." oninput="renderProducts()" />
+      <input type="text" id="search" class="search-input" placeholder="Buscar prenda o categoría..." oninput="renderProducts()" />
       <div class="categories" id="categories"></div>
     </div>
 
@@ -301,12 +506,12 @@
   <div class="modal-backdrop" id="product-modal" onclick="closeOnBackdrop(event, 'product-modal')">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('product-modal')">✕</button>
-      <img id="m-img" class="modal-img" src="" alt="" />
+      <img id="m-img" class="modal-img" src="" alt="" referrerpolicy="no-referrer" />
       <h2 id="m-title" class="modal-title"></h2>
       <div id="m-price" class="modal-price"></div>
       <p id="m-desc" class="modal-desc"></p>
       <div id="m-variants-wrap">
-        <span class="variants-label">Elegí opción / talle:</span>
+        <span class="variants-label">Elegí talle / opción</span>
         <div class="variants" id="m-variants"></div>
       </div>
       <button class="card-btn" style="padding: 13px; font-size: 0.95rem;" onclick="addSelectedToCart()">Agregar al carrito</button>
@@ -325,46 +530,23 @@
           <span id="cart-total">$0</span>
         </div>
         <input type="text" id="client-name" class="form-field" placeholder="Tu nombre (opcional)" />
-        <input type="text" id="client-note" class="form-field" placeholder="Envío o retiro / comentario (opcional)" />
-        <button class="btn-wsp" onclick="sendWhatsApp()">Enviar pedido por WhatsApp</button>
+        <input type="text" id="client-note" class="form-field" placeholder="Envío o retiro / aclaración (opcional)" />
+        <button class="btn-wsp" onclick="sendWhatsApp()">💬 Enviar pedido por WhatsApp</button>
       </div>
     </div>
   </div>
 
   <script>
     /* =======================================================
-       CONFIGURACIÓN DEL CLIENTE (solo editás estas 5 líneas)
+       CONFIGURACIÓN DEL CLIENTE (solo editás esto)
        ======================================================= */
     const CONFIG = {
       nombreTienda: "URBANA STORE",
-      subtitulo: "Indumentaria • Envíos a todo el país",
+      subtitulo: "Streetwear & Essentials • Envíos a todo el país",
       whatsapp: "5491112345678",
-      colorAcento: "#111827",
-      // Pegá acá el link CSV de Google Sheets (si lo dejás vacío usa productos de ejemplo)
-      sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR_B_sJKbY9lKEqTpzdjf86G1U4BcrWaE1weRWGOuk1ctlMt5W3irQAmcQUU7mE774MZiIz6uFBoXZY/pub?output=csv"
+      sheetCsvUrl: "https://docs.google.com/spreadsheets/d/1d9PNDxY6M15OChmutui0-y1eNFL6Y3Jvl2iMUMTCfgA/gviz/tq?tqx=out:csv",
+      fallbackCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR_B_sJKbY9lKEqTpzdjf86G1U4BcrWaE1weRWGOuk1ctlMt5W3irQAmcQUU7mE774MZiIz6uFBoXZY/pub?output=csv"
     };
-
-    /* Productos de respaldo si todavía no pegaste un link de Google Sheets */
-    const DEMO_PRODUCTOS = [
-      {
-        id: 1,
-        nombre: "Remera Oversize Negra",
-        categoria: "Remeras",
-        precio: 24000,
-        imagen: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80",
-        descripcion: "Algodón peinado 24.1. Corte boxy oversize.",
-        opciones: ["S", "M", "L", "XL"]
-      },
-      {
-        id: 2,
-        nombre: "Buzo Hoodie Gris",
-        categoria: "Buzos",
-        precio: 48000,
-        imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
-        descripcion: "Frisa pesada con capucha doble.",
-        opciones: ["M", "L", "XL"]
-      }
-    ];
 
     let PRODUCTOS = [];
     let activeCategory = "Todos";
@@ -374,7 +556,25 @@
 
     const formatPrice = (num) => "$" + Number(num || 0).toLocaleString("es-AR");
 
-    /* Parser CSV seguro (soporta comas y comillas dentro de descripciones) */
+    function fixImageUrl(url) {
+      if (!url) return "";
+      url = url.trim();
+      const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (url.includes("drive.google.com") && driveMatch) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      }
+      return url;
+    }
+
+    function normalizeKey(str) {
+      return String(str || "")
+        .replace(/^\uFEFF/, "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
     function parseCSV(text) {
       const rows = [];
       let row = [], cell = "", inQuotes = false;
@@ -397,48 +597,93 @@
       return rows;
     }
 
-    async function loadProducts() {
-      if (!CONFIG.sheetCsvUrl) {
-        PRODUCTOS = DEMO_PRODUCTOS;
-        renderCategories();
-        renderProducts();
-        return;
+    function parseAndRender(csvText) {
+      const rows = parseCSV(csvText);
+      if (!rows.length) return false;
+
+      const firstRowNorm = rows[0].map(normalizeKey);
+      const hasHeaders = firstRowNorm.includes("nombre") || firstRowNorm.includes("categoria") || firstRowNorm.includes("precio");
+      const dataRows = hasHeaders ? rows.slice(1) : rows;
+
+      const getCol = (names, fallbackIndex) => {
+        if (!hasHeaders) return fallbackIndex;
+        for (const n of names) {
+          const found = firstRowNorm.indexOf(n);
+          if (found >= 0) return found;
+        }
+        return fallbackIndex;
+      };
+
+      const iNom = getCol(["nombre"], 0);
+      const iCat = getCol(["categoria"], 1);
+      const iPre = getCol(["precio"], 2);
+      const iImg = getCol(["imagen"], 3);
+      const iDes = getCol(["descripcion"], 4);
+      const iOpt = getCol(["talles", "opciones", "talle"], 5);
+      const iAct = getCol(["activo"], 6);
+
+      PRODUCTOS = dataRows.map((cols, i) => {
+        const activo = normalizeKey(cols[iAct] || "si");
+        if (activo === "no" || activo === "false" || activo === "0") return null;
+        const nombre = (cols[iNom] || "").trim();
+        if (!nombre) return null;
+
+        const precioRaw = String(cols[iPre] || "0").replace(/[^0-9]/g, "");
+        const opcionesRaw = (cols[iOpt] || "").trim();
+        const opciones = opcionesRaw ? opcionesRaw.split(/[|,]/).map(o => o.trim()).filter(Boolean) : [];
+
+        return {
+          id: i + 1,
+          nombre,
+          categoria: (cols[iCat] || "General").trim(),
+          precio: Number(precioRaw) || 0,
+          imagen: fixImageUrl(cols[iImg] || ""),
+          descripcion: (cols[iDes] || "").trim(),
+          opciones
+        };
+      }).filter(Boolean);
+
+      if (!PRODUCTOS.length) return false;
+      renderCategories();
+      renderProducts();
+      return true;
+    }
+
+    async function fetchCsv(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const text = await res.text();
+      if (text.trim().startsWith("<!DOCTYPE") || text.trim().startsWith("<html")) {
+        throw new Error("HTML en lugar de CSV");
       }
+      return text;
+    }
+
+    async function loadProducts() {
+      const cacheKey = "ropa_cache_v1_" + CONFIG.nombreTienda;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) parseAndRender(cached);
 
       try {
-        const res = await fetch(CONFIG.sheetCsvUrl);
-        const csvText = await res.text();
-        const rows = parseCSV(csvText);
-        if (rows.length < 2) throw new Error("Planilla vacía");
-
-        const headers = rows[0].map(h => h.toLowerCase().trim());
-        const idx = (name) => headers.indexOf(name);
-
-        PRODUCTOS = rows.slice(1).map((cols, i) => {
-          const activo = idx("activo") >= 0 ? (cols[idx("activo")] || "si").toLowerCase() : "si";
-          if (activo === "no" || activo === "false" || activo === "0") return null;
-
-          const precioRaw = (cols[idx("precio")] || "0").replace(/[^0-9]/g, "");
-          const opcionesRaw = idx("opciones") >= 0 ? cols[idx("opciones")] : "";
-          const opciones = opcionesRaw ? opcionesRaw.split("|").map(o => o.trim()).filter(Boolean) : [];
-
-          return {
-            id: i + 1,
-            nombre: cols[idx("nombre")] || "Sin nombre",
-            categoria: cols[idx("categoria")] || "General",
-            precio: Number(precioRaw) || 0,
-            imagen: cols[idx("imagen")] || "https://via.placeholder.com/500?text=Sin+Foto",
-            descripcion: idx("descripcion") >= 0 ? (cols[idx("descripcion")] || "") : "",
-            opciones
-          };
-        }).filter(Boolean);
-
-        renderCategories();
-        renderProducts();
+        let text = "";
+        try {
+          text = await fetchCsv(CONFIG.sheetCsvUrl);
+        } catch (e) {
+          text = await fetchCsv(CONFIG.fallbackCsvUrl);
+        }
+        if (parseAndRender(text)) {
+          localStorage.setItem(cacheKey, text);
+        }
       } catch (err) {
         console.error(err);
-        document.getElementById("product-grid").innerHTML =
-          `<div class="empty-msg">No se pudo cargar el catálogo. Revisá el link CSV de Google Sheets.</div>`;
+        if (!cached) {
+          document.getElementById("product-grid").innerHTML = `
+            <div class="empty-msg">
+              No se pudo cargar el catálogo.<br/>
+              Revisá que el Google Sheets esté compartido como <strong>"Cualquier persona con el enlace"</strong> (Lector).
+            </div>
+          `;
+        }
       }
     }
 
@@ -446,12 +691,12 @@
       document.title = CONFIG.nombreTienda + " | Catálogo";
       document.getElementById("store-name").textContent = CONFIG.nombreTienda;
       document.getElementById("store-subtitle").textContent = CONFIG.subtitulo;
-      document.documentElement.style.setProperty("--acento", CONFIG.colorAcento);
       loadProducts();
     }
 
     function renderCategories() {
       const cats = ["Todos", ...new Set(PRODUCTOS.map(p => p.categoria))];
+      if (!cats.includes(activeCategory)) activeCategory = "Todos";
       document.getElementById("categories").innerHTML = cats.map(cat => `
         <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>
       `).join("");
@@ -479,10 +724,13 @@
 
       grid.innerHTML = filtered.map(p => `
         <div class="card" onclick="openProduct(${p.id})">
-          <img class="card-img" src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
+          <div class="card-img-wrap">
+            <img class="card-img" src="${p.imagen}" alt="${p.nombre}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <span class="card-cat-badge">${p.categoria}</span>
+          </div>
           <div class="card-body">
-            <span class="card-cat">${p.categoria}</span>
             <h3 class="card-title">${p.nombre}</h3>
+            ${p.opciones.length ? `<div class="card-sizes">${p.opciones.map(o => `<span class="size-pill">${o}</span>`).join("")}</div>` : ""}
             <div class="card-price">${formatPrice(p.precio)}</div>
             <button class="card-btn">Ver / Agregar</button>
           </div>
@@ -494,7 +742,9 @@
       currentProduct = PRODUCTOS.find(p => p.id === id);
       if (!currentProduct) return;
 
-      document.getElementById("m-img").src = currentProduct.imagen;
+      const mImg = document.getElementById("m-img");
+      mImg.src = currentProduct.imagen;
+      mImg.style.display = currentProduct.imagen ? "block" : "none";
       document.getElementById("m-title").textContent = currentProduct.nombre;
       document.getElementById("m-price").textContent = formatPrice(currentProduct.precio);
       document.getElementById("m-desc").textContent = currentProduct.descripcion;
@@ -565,7 +815,7 @@
         <div class="cart-item">
           <div class="cart-item-info">
             <h4>${item.nombre}</h4>
-            <small>${item.opcion ? 'Opción: ' + item.opcion + ' • ' : ''}${formatPrice(item.precio)}</small>
+            <small>${item.opcion ? 'Talle: ' + item.opcion + ' • ' : ''}${formatPrice(item.precio)}</small>
           </div>
           <div class="qty-controls">
             <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
@@ -593,14 +843,15 @@
 
       let mensaje = `Hola ${CONFIG.nombreTienda}! Quiero hacer el siguiente pedido:\n\n`;
       cart.forEach(item => {
-        const opt = item.opcion ? ` (${item.opcion})` : "";
+        const opt = item.opcion ? ` (Talle ${item.opcion})` : "";
         mensaje += `• ${item.cantidad}x ${item.nombre}${opt} - ${formatPrice(item.precio * item.cantidad)}\n`;
       });
       mensaje += `\n*Total: ${formatPrice(total)}*`;
       if (nombre) mensaje += `\nNombre: ${nombre}`;
       if (nota) mensaje += `\nNota: ${nota}`;
 
-      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
+      const cleanWsp = CONFIG.whatsapp.replace(/[^0-9]/g, "");
+      window.open(`https://wa.me/${cleanWsp}?text=${encodeURIComponent(mensaje)}`, "_blank");
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
